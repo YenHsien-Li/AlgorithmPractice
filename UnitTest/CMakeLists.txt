@@ -1,7 +1,7 @@
 include(GoogleTest)
 
 add_executable(AlgorithmPracticeUnitTest
-    first_test.cpp
+    gaussian_filter_test.cpp
 )
 
 target_link_libraries(AlgorithmPracticeUnitTest

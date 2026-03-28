@@ -2,6 +2,14 @@
 
 This project uses CMake, Ninja, GoogleTest, and a Git submodule for `googletest`.
 
+## Project Layout
+
+- `lib/myAlgo/` contains the reusable library code
+- `lib/myAlgo/image.h` defines the grayscale image type used by the algorithms
+- `lib/myAlgo/gaussian_filter.h` and `lib/myAlgo/gaussian_filter.cpp` implement the Gaussian filter
+- `UnitTest/` contains GoogleTest-based unit tests
+- `build.sh` and `test.sh` mirror the local and CI build/test steps
+
 ## Clone
 
 Clone the repository and initialize submodules:
@@ -17,8 +25,7 @@ git submodule update --init --recursive
 Configure and build with the default CMake preset:
 
 ```bash
-cmake --preset default
-cmake --build --preset default
+./build.sh
 ```
 
 Build outputs are written to:
@@ -31,7 +38,7 @@ Build outputs are written to:
 Run all tests with:
 
 ```bash
-ctest --preset default
+./test.sh
 ```
 
 ## CI
@@ -39,6 +46,6 @@ ctest --preset default
 GitHub Actions runs the following on every push and pull request:
 
 1. Checks out the repository with submodules
-2. Configures the project with `cmake --preset default`
-3. Builds with `cmake --build --preset default`
-4. Runs tests with `ctest --preset default`
+2. Builds the project with `./build.sh`
+3. Runs tests with `./test.sh`
+4. Publishes the generated test report in the Actions UI
