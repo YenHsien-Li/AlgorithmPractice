@@ -1,26 +1,19 @@
+add_library(myAlgo STATIC)
 
-set(algorithm_headers 
-	test.h
-
+target_sources(myAlgo
+    PRIVATE
+        test.cpp
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            myAlgo.h
+            test.h
 )
 
-set(algorithm_srcs 
-	test.cpp
-
+target_include_directories(myAlgo
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-set(HEADERS 
-	${algorithm_headers}
-	myAlgo.h
-)
-
-set(SRCS 
-	${algorithm_srcs} 
-
-)
-
-# source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${HEADERS})
-# source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${SRCS})
-
-
-add_library(myAlgo STATIC ${SRCS} ${HEADERS})
+target_compile_features(myAlgo PUBLIC cxx_std_14)
